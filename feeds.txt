@@ -36,6 +36,7 @@ travel/uk
 uk-news
 uk/film
 uk/london
+uk/london-underground
 uk/rail-transport
 uk/technology
 uk/tv-and-radio
