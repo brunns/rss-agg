@@ -31,12 +31,16 @@ integration *args:
 
 # Format code
 [parallel]
-format: fix-python tf::fmt
+format: fix-python tf::fmt fix-just
 
 # Format & fix Python code
 fix-python:
     uv run ruff format .
     uv run ruff check . --fix-only
+
+# Format justfile
+fix-just:
+    just --fmt
 
 # Code quality & security checks
 [parallel]

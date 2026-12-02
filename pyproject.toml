@@ -13,6 +13,7 @@ dependencies = [
     "python-json-logger>=4.1",
     "wireup>=2.12,<2.14",
     "yarl>=1.24.5",
+    "boto3-stubs[s3]>=1.44.11",
 ]
 
 [dependency-groups]
@@ -35,7 +36,6 @@ dev = [
     "ty>=0.0.110",
     "zizmor>=1.33.1",
     "types-defusedxml>=0.7.0.20260504",
-    "boto3-stubs[s3]>=1.44.11",
 ]
 
 [build-system]
