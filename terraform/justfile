@@ -1,0 +1,17 @@
+set working-directory := "."
+
+init:
+    terraform init
+
+fmt:
+    terraform fmt -recursive
+
+check-fmt:
+    terraform fmt -check -recursive
+
+lint: check-fmt
+    tflint --init
+    tflint --recursive
+
+plan *args:
+    terraform plan {{args}}
