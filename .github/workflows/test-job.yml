@@ -22,8 +22,6 @@ jobs:
           uv --version
           xc --version
           asdf --version
-          node --version
-          npm --version
           terraform -version
           tflint --version
           docker --version

@@ -22,7 +22,6 @@ dev = [
     "mockito>=2.0.4",
     "pyfakefs>=6.2.0",
     "pyhamcrest>=2.1.0",
-    "pyright>=1.1.411",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
     "pytest-cov>=7.0.0",
@@ -82,10 +81,6 @@ omit = [
     "src/rss_agg/core/web/web.py",
     "src/rss_agg/utils/logging_config.py"
 ]
-
-[tool.pyright]
-include = ["src/"]
-pythonVersion = "3.14"
 
 [tool.ty.src]
 include = ["src/"]

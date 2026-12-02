@@ -40,7 +40,6 @@ Local development requires:
 * [uv](https://docs.astral.sh/uv/) for all things Python
 * [xc](https://xcfile.dev/) as a task runner
 * [colima](https://colima.run/)[^4] for running the docker images we need for our integration tests
-* [Node.js](https://nodejs.org/) for [pyright](https://github.com/microsoft/pyright) (version pinned in [`.tool-versions`](.tool-versions))
 
 Some tasks may require additional tools:
 
@@ -59,7 +58,6 @@ On a Mac, you can install most of these with [homebrew](https://brew.sh/) and [a
 brew install uv xc gh 1password-cli awscli asdf colima libxml2 fzf gum # And follow any additional setup instructions brew gives you
 brew install --cask terraform-linters/tap/tflint
 asdf plugin add terraform
-asdf plugin add nodejs
 asdf install
 ```
 
@@ -233,7 +231,6 @@ uv run ruff check .
 Type checking
 
 ```sh 
-uv run pyright
 uv run ty check
 ```
 
