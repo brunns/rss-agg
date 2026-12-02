@@ -7,7 +7,7 @@ alias pc := precommit
 alias t := test
 alias u := unit
 alias l := lint
-alias f := format
+alias f := fix
 
 # Precommit tasks
 [default]
@@ -29,14 +29,15 @@ integration *args:
     if command -v colima > /dev/null; then colima status || colima start; fi
     uv run pytest tests/integration/ -s --durations=10 {{ args }}
 
-# Format code
+# Format & fix code
 [parallel]
-format: fix-python tf::fmt fix-just
+fix: fix-python tf::fmt fix-just
 
 # Format & fix Python code
 fix-python:
     uv run ruff format .
     uv run ruff check . --fix-only
+    uv run ty check --fix
 
 # Format justfile
 fix-just:
