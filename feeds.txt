@@ -2,6 +2,7 @@ artanddesign
 books
 business/marksspencer
 commentisfree
+culture/shakespeare
 education/kings-college-london
 environment/climate-crisis
 food
@@ -18,6 +19,7 @@ profile/georgemonbiot
 profile/gracedent
 profile/johnnaughton
 profile/jonathanfreedland
+profile/laurabarton
 profile/lucymangan
 # profile/marinahyde # She's gone. :cry:
 science
