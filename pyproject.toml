@@ -35,6 +35,8 @@ dev = [
     "pytest-randomly>=5.0.0",
     "ty>=0.0.110",
     "zizmor>=1.33.1",
+    "types-defusedxml>=0.7.0.20260504",
+    "boto3-stubs[s3]>=1.44.11",
 ]
 
 [build-system]
@@ -72,6 +74,7 @@ min-file-size = 64
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.coverage.run]
 omit = [
@@ -86,6 +89,20 @@ pythonVersion = "3.14"
 
 [tool.ty.src]
 include = ["src/"]
+
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "warn"
+unsound-assignment = "error"
+unsound-return = "error"
+unsound-yield = "error"
+unsupported-dynamic-base = "warn"
+
+[tool.ty.analysis]
+strict-equality-semantics = true
+strict-generic-narrowing = true
 
 [tool.importlinter]
 root_package = "rss_agg"

@@ -74,7 +74,7 @@ def build_config() -> Mapping[str, Any]:
 def build_injectables(config: Mapping[str, Any]) -> list[Callable[..., Any]]:
     """We need to inject only the FileService services for the feeds_service setting."""
     injectables: list[Callable[..., Any]] = list(BASE_INJECTABLES)
-    feeds_service: domain.FeedsServiceName | None = config.get("feeds_service")
+    feeds_service = config.get("feeds_service")
     match feeds_service:
         case "FileFeedsService":
             injectables += FILE_INJECTABLES

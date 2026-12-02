@@ -2,7 +2,7 @@
 from typing import Annotated, override
 
 from boto3 import Session
-from botocore.client import BaseClient  # noqa: TC002
+from mypy_boto3_s3.client import S3Client  # noqa: TC002
 from wireup import Inject, injectable
 
 from rss_agg.domain import domain
@@ -26,7 +26,7 @@ def boto3_session_factory(
 def s3_client_factory(
     session: Session,
     s3_endpoint: Annotated[domain.S3Endpoint, Inject(config="s3_endpoint")],
-) -> BaseClient:
+) -> S3Client:
     endpoint_url = str(s3_endpoint) if s3_endpoint is not None else None
     return session.client("s3", endpoint_url=endpoint_url)
 
@@ -35,7 +35,7 @@ def s3_client_factory(
 class S3FeedsService(FeedsService):
     def __init__(
         self,
-        s3_client: Annotated[BaseClient, Inject(qualifier="s3")],
+        s3_client: Annotated[S3Client, Inject(qualifier="s3")],
         bucket_name: Annotated[domain.BucketName, Inject(config="feeds_bucket_name")],
         object_name: Annotated[domain.ObjectName, Inject(config="feeds_object_name")],
         base_url: Annotated[domain.BaseUrl, Inject(config="base_url")],
