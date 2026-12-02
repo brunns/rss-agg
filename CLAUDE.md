@@ -1,9 +1,5 @@
-# CLAUDE.md
+# Claude Code instructions
 
-See `README.md` for project overview, application design, and configuration reference.
+Read [AGENTS.md](AGENTS.md) and follow it. It holds every rule for working in this repository.
 
-## Tool Preferences
-
-- **JSON parsing**: Use `jq` instead of `python -c` for parsing JSON output
-- **Python tool & package management**: Use `uv` and `uvx` where appropriate.
-- **Command-line tools**: Prefer standard Unix tools when available
+Nothing in this file overrides AGENTS.md. It exists only so that tools which look for CLAUDE.md find the instructions.
