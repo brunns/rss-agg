@@ -48,6 +48,7 @@ fix-python:
 [group('fix')]
 fix-just:
     just --fmt
+    just -f terraform/justfile --fmt
 
 # Code quality & security checks
 [group('lint')]
@@ -131,8 +132,8 @@ push workflow=env('WORKFLOW', 'ci.yml'): precommit
     just _watch-workflow {{ workflow }}
 
 # Run deployment workflow
-[group('devops')]
 [confirm("Trigger deployment?")]
+[group('devops')]
 deploy workflow=env('WORKFLOW', 'cd.yml'):
     gh workflow run "{{ workflow }}"
     just _watch-workflow {{ workflow }}

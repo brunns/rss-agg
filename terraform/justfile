@@ -17,5 +17,11 @@ lint: check-fmt
     tflint --recursive
 
 [group('devops')]
-plan *args:
-    terraform plan {{args}}
+plan: init
+    terraform plan
+
+[group('devops')]
+graph: init
+    mkdir -p ../build
+    terraform graph -type=plan | dot -Tpng -o ../build/infra.png
+    open ../build/infra.png
