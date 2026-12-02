@@ -3,15 +3,19 @@ set working-directory := "."
 init:
     terraform init
 
+[group('fix')]
 fmt:
     terraform fmt -recursive
 
+[group('lint')]
 check-fmt:
     terraform fmt -check -recursive
 
+[group('lint')]
 lint: check-fmt
     tflint --init
     tflint --recursive
 
+[group('devops')]
 plan *args:
     terraform plan {{args}}
