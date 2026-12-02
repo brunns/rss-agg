@@ -33,6 +33,8 @@ dev = [
     "scripttest>=3.0",
     "import-linter>=2.15",
     "pytest-randomly>=5.0.0",
+    "ty>=0.0.110",
+    "zizmor>=1.33.1",
 ]
 
 [build-system]
@@ -81,6 +83,9 @@ omit = [
 [tool.pyright]
 include = ["src/"]
 pythonVersion = "3.14"
+
+[tool.ty.src]
+include = ["src/"]
 
 [tool.importlinter]
 root_package = "rss_agg"

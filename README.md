@@ -234,6 +234,7 @@ Type checking
 
 ```sh 
 uv run pyright
+uv run ty check
 ```
 
 ### lint-imports
@@ -259,7 +260,7 @@ Check terraform formatting
 Directory: ./terraform
 
 ```sh
-# terraform validate  #$ needs terrafornm init?
+# terraform validate  # needs terrafornm init?
 terraform fmt -check -recursive
 ```
 
@@ -295,7 +296,7 @@ uv audit
 Scan GitHub Actions for vulnerabilities
 
 ```sh
-uvx zizmor -o .
+uv run zizmor -o .
 ```
 
 ### build
