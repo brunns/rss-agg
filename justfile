@@ -113,6 +113,7 @@ deploy workflow=env('WORKFLOW', 'cd.yml'):
 
 [private]
 _watch-workflow workflow:
+    #!/usr/bin/env bash
     sleep 5
     run_id=$(gh run list --workflow="{{ workflow }}" --limit=1 --json databaseId --jq '.[0].databaseId')
     gh run watch "$run_id" --exit-status
