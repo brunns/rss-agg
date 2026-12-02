@@ -15,7 +15,7 @@ from rss_agg.services.feeds_services import FILE_INJECTABLES, S3_INJECTABLES
 from rss_agg.utils.logging_utils import init_logging
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Callable, Mapping
 
 DEBUG = 3
 
@@ -71,9 +71,9 @@ def build_config() -> Mapping[str, Any]:
     }
 
 
-def build_injectables(config: Mapping[str, Any]) -> list[Any]:
+def build_injectables(config: Mapping[str, Any]) -> list[Callable[..., Any]]:
     """We need to inject only the FileService services for the feeds_service setting."""
-    injectables = list(BASE_INJECTABLES)
+    injectables: list[Callable[..., Any]] = list(BASE_INJECTABLES)
     feeds_service: domain.FeedsServiceName | None = config.get("feeds_service")
     match feeds_service:
         case "FileFeedsService":
