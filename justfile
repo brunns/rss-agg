@@ -112,8 +112,8 @@ logs duration=env('DURATION', '1h'):
 [group('devops')]
 build image_name=env('IMAGE_NAME', 'deployment_package.zip'):
     rm -rf build/ terraform/"{{ image_name }}"
-    uv export --no-dev --no-emit-project --prune boto3 --python 3.14 --format requirements-txt --output-file requirements.txt
-    uv pip install -r requirements.txt --no-deps --target build --python 3.14
+    uv export --no-dev --no-emit-project --prune boto3 --python 3.15 --format requirements-txt --output-file requirements.txt
+    uv pip install -r requirements.txt --no-deps --target build --python 3.15
     cp -r src/rss_agg build/
     cp run.sh build/
     cp feeds.txt build/

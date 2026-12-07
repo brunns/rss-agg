@@ -3,7 +3,7 @@ name = "rss-agg"
 version = "0.1.0"
 description = "Aggregate, de-duplicate and republish RSS feeds"
 readme = "README.md"
-requires-python = "==3.14.*"
+requires-python = "~=3.15.0"
 dependencies = [
     "boto3>=1.43.65,<1.45.0",
     "defusedxml~=0.7.1",
@@ -53,7 +53,6 @@ cli = "rss_agg.core.cli.cli:main"
 
 [tool.ruff]
 line-length = 120
-target-version = "py314"
 
 [tool.ruff.lint]
 select = ["ALL"]

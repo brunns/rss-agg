@@ -55,7 +55,7 @@ resource "aws_lambda_function" "this" {
   function_name    = "rss_aggregator"
   role             = aws_iam_role.lambda_exec.arn
   handler          = "run.sh"
-  runtime          = "python3.14"
+  runtime          = "python3.15"
   architectures    = ["arm64"]
   memory_size      = var.memory_size
   timeout          = var.lambda_timeout
